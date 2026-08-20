@@ -1,0 +1,1 @@
+Hello, i made this repo to practice committing and pushing code from a local repo to a remote repo on github 
