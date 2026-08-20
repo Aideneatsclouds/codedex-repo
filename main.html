@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation Lab</title>
+    <style>
+        .error { color: red; }
+       
+        div { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+    <form id="myForm" onsubmit="return validateForm()">
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name">
+            <span id="nameError" class="error"></span>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="text" id="email">
+            <span id="emailError" class="error"></span>
+        </div>
+        <div>
+            <label for="age">Age:</label>
+            <input type="text" id="age">
+            <span id="ageError" class="error"></span>
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password">
+            <span id="passwordError" class="error"></span>
+        </div>
+        <input type="submit" value="Submit">
+    </form>
+
+    <script>
+    function validateForm() {
+        // 1. Fetch values from the form inputs
+        var name = document.getElementById("name").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var age = document.getElementById("age").value.trim();
+        var password = document.getElementById("password").value;
+
+        // 2. Clear any existing error messages from previous submission attempts
+        document.getElementById("nameError").innerHTML = "";
+        document.getElementById("emailError").innerHTML = "";
+        document.getElementById("ageError").innerHTML = "";
+        document.getElementById("passwordError").innerHTML = "";
+
+        // Track validation status
+        var isValid = true;
+
+        // 3. Name Validation (Must not be empty)
+        if (name === "") {
+            document.getElementById("nameError").innerHTML = "Name is required!";
+            isValid = false;
+        }
+
+        // 4. Email Validation (Must contain "@" and ".")
+        if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+            document.getElementById("emailError").innerHTML = "Invalid email format!";
+            isValid = false;
+        }
+
+        // 5. Age Validation (Must be a number between 18 and 99)
+        var ageNum = Number(age);
+        if (age === "" || isNaN(age) || ageNum < 18 || ageNum > 99) {
+            document.getElementById("ageError").innerHTML = "Age must be between 18 and 99!";
+            isValid = false;
+        }
+
+        // 6. Password Validation (Must be at least 6 characters long)
+        if (password.length < 6) {
+            document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters!";
+            isValid = false;
+        }
+
+        // 7. Handle Submission Logic
+        if (isValid) {
+            alert("Form submitted successfully!");
+            return true; // Allows form submission
+        } else {
+            return false; // Prevents form submission/page reload so errors stay visible
+        }
+    }
+    </script>
+</body>
+</html>
